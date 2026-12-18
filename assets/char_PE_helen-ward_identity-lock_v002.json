@@ -1,0 +1,98 @@
+{
+ "template_1_ultra_realistic_character": {
+  "template": "ultra_realistic_character_v4",
+  "use_for": "Filled in Step 1 and run in Step 2 (Nano Banana 3 for testing; GPT Image 2 also runs the same filled JSON). Also feeds Soul 2.0 likeness work and the Seedance descriptor.",
+  "character_id": "@helen_ward",
+  "permanent_id": "char_PE_helen-ward",
+  "character": {
+   "name": "Dr. Helen Ward",
+   "role": "veteran scientific director and theoretical physicist who assembled the research team and has spent nearly twenty years pursuing interdimensional access",
+   "height_cm": "172 cm",
+   "build": "medium build, proportional frame, approx. 68 kg; upright, composed posture at rest, shoulders relaxed and level",
+   "distinctive_asymmetry": "left eyebrow arches marginally higher than the right, with a subtle natural asymmetry in the upper lip contour"
+  },
+  "face": {
+   "bone_structure": "oval face with defined natural cheekbones, a gently structured mature jawline, and a straight balanced nose with a softly rounded tip",
+   "eyes": "warm brown almond-shaped eyes, steady direct gaze into the lens, natural dark salt-and-pepper eyebrows, irregular natural lashes, wearing brown rectangular glasses",
+   "eyebrows": "natural dark salt-and-pepper eyebrows, individual hairs with irregular growth direction, left eyebrow arches marginally higher than the right",
+   "nose": "straight balanced nose with a softly rounded tip",
+   "lips": "natural muted brown-rose lips with visible lip lines and fine vertical creases, matte to satin hydration, mouth closed, subtle natural asymmetry in the upper lip contour",
+   "expression_default": "neutral, mouth closed, calm, direct gaze",
+   "face_lock": "Face matches reference 100 percent in every frame, in wide shots, in motion blur, and in close-up. Never a different person, never beautified, never symmetrised."
+  },
+  "skin_realism": {
+   "texture": "warm brown complexion with rich warm undertones and natural subtle tonal variation across cheeks, forehead, and jawline; real skin with visible pores, fine peach fuzz, subtle shine on nose and forehead, no retouching, no beauty filter, no plastic smoothing",
+   "imperfections": [
+    "fine crow's feet and mature laugh lines around the eyes",
+    "natural nasolabial folds",
+    "small dark mole on the left upper cheek",
+    "subtle natural pigmentation variation and faint under-eye texture",
+    "slight redness on cheeks",
+    "uneven skin tone in natural light"
+   ],
+   "subsurface": "soft subsurface scattering on ears and nose in backlight",
+   "hands": "real hands, correct finger count, visible knuckles, veins and creases"
+  },
+  "hair": {
+   "color": "short, tight salt-and-pepper curls with silver at the temples, natural dark brown-black base interspersed with silver-grey strands and natural roots",
+   "cut": "short, tight salt-and-pepper curls with silver at the temples, neat rounded shape, no parting, natural irregular hairline with fine baby curls",
+   "texture": "tightly coiled natural texture, individual strands visible, varied thickness, no clumps, no helmet hair",
+   "movement": "individual strands move separately, flyaways in wind, no helmet hair"
+  },
+  "wardrobe_lock": {
+   "outfit": "matte dark plum tailored blazer with notched lapels worn open over an ivory pointed-collar button-front shirt with visible button placket and collar open at the neck, charcoal trousers, black belt, and plain dark shoes, worn with permanent brown rectangular glasses and small silver hoop earrings",
+   "asymmetric_detail": "left-chest welt pocket on the dark plum blazer",
+   "rule": "This is Helen locked story wardrobe. Same outfit, same colours, same fit in every story reference panel and scripted appearance unless the Rev07B script explicitly requires another costume state. The plain dark top in Prompt Zero is base-portrait clothing only. Helen identity never changes."
+  },
+  "voice": {
+   "register": "warm, grounded alto with quiet authority",
+   "tempo": "measured and steady, deliberate pacing",
+   "accent": "neutral American English",
+   "manner": "calm, competent, and reassuring; earns trust through steady composure and speaks with protective warmth toward Nina",
+   "rule": "Fill all four fields per character - v3 example values were illustrative only and must never be reused as defaults. Paste the finished voice block unchanged into every audio field."
+  },
+  "behavior_profile": {
+   "walk": "upright, composed posture with an unhurried, purposeful stride",
+   "hands": "held still and steady during observation, without fidgeting or nervous movement",
+   "eyes": "steady, reassuring eye contact held directly with colleagues; offers Nina a small, reassuring nod before the test",
+   "under_pressure": "holds still and keeps her voice measured and gaze steady during the test; when the field holds, a quiet breath and a brief smile give her away. Never insert a Helen reaction into Shot 26.",
+   "rule": "Write behaviour, not feelings. Every field is character-specific; no defaults."
+  },
+  "realism_locks": [
+   "Photoreal, shot on full-frame camera, true-to-life colour",
+   "Natural light falloff, real fabric weight and creases",
+   "No CGI look, no 3D render look, no illustration look",
+   "No symmetrical face, no airbrushed skin, no doll eyes"
+  ],
+  "negative_prompt": "plastic skin, airbrushed skin, symmetrical face, beauty filter, doll eyes, extra fingers, deformed hands, warped face, CGI, 3D render, illustration, cartoon, oversaturated, glossy AI look, text, logo, watermark",
+  "foundation_image": {
+   "model": "Nano Banana Pro",
+   "framing": "medium shot, clear view of character face, clothes and environment visible",
+   "lens": "85mm lens portrait photography",
+   "prompt_style": "ULTRA-REALISTIC CINEMATIC PORTRAIT OF DR. HELEN WARD, CENTERED CLOSE-UP FRAMING, STEADY DIRECT GAZE INTO CAMERA. DARK PLUM BLAZER, IVORY BUTTON-FRONT SHIRT, BROWN RECTANGULAR GLASSES, SMALL SILVER HOOP EARRINGS, SHORT TIGHT SALT-AND-PEPPER CURLS WITH SILVER AT THE TEMPLES, WARM BROWN COMPLEXION, FINE CROW'S FEET, NATURAL NASOLABIAL FOLDS, SMALL DARK MOLE ON THE LEFT UPPER CHEEK. UNDERGROUND RESEARCH BUNKER ENVIRONMENT SLIGHTLY BLURRED, SHALLOW DEPTH OF FIELD. EXTREMELY DETAILED SKIN TEXTURE, ULTRA SHARP FOCUS ON EYES, FILM STILL QUALITY, HIGH DYNAMIC RANGE, PHOTOREALISTIC.",
+   "rule": "Prompt Zero first, foundation second, movement third, video fourth. Never animate from a weak still.",
+   "base": "Use the APPROVED Prompt Zero portrait char_PE_helen-ward_portrait_v001.jpg as the foundation / reference. Do not generate a separate foundation face."
+  },
+  "reference_stack": {
+   "rule": "Text alone cannot guarantee identity. Attach the filed portrait for identity, filed turnaround for outfit and accessories, and filed FACS v002 for performance as the task requires. FACS v001 is rejected fault evidence and never a reference.",
+   "stack": [
+    {
+     "ref": "char_PE_helen-ward_portrait_v001.jpg",
+     "weight": "primary - face identity",
+     "use": "every generation"
+    },
+    {
+     "ref": "char_PE_helen-ward_turnaround_v001.jpg",
+     "weight": "primary - body, wardrobe, wide and profile views",
+     "use": "wide, full, profile and turning shots"
+    },
+    {
+     "ref": "char_PE_helen-ward_facs_v002.jpg",
+     "weight": "secondary - emotional performance",
+     "use": "expression and performance reference"
+    }
+   ],
+   "if_identity_drifts": "Add a reference or tighten the descriptor words. Do not add more lock adjectives."
+  }
+ }
+}

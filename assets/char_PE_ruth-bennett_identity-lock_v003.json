@@ -1,0 +1,148 @@
+{
+ "template_1_ultra_realistic_character": {
+  "behavior_profile": {
+   "eyes": "calm, observant, quietly expressive gaze; a slight raised eyebrow or sideways glance carries her private humor and playful side with Ryan; in the valley her gaze moves from the familiar ridge across to where the town should be",
+   "hands": "steady and precise on equipment; checks the handheld environmental meter before giving an assessment; grip tightens visibly around the meter while Ryan's head is through the field; removes her full-face mask/respirator in sync with Ryan knowingly in the valley (Rev07B: L.U.C.A. cannot rule out biological hazards, no air sample, no clearance)",
+   "rule": "Behaviour written as physical actions from locked script revision Rev07B only. Superseded Rev07A continuity is deleted. Every scene-specific action is sourced in Rev07B with Dr. Ruth Bennett present.",
+   "under_pressure": "remains analytical, composed and quietly expressive; reads the meter first before giving a measured assessment, holding tension in her tightened grip on the instrument and focused gaze",
+   "walk": "balanced, athletic, unhurried stride with level shoulders and grounded foot placement; moves deliberately around instrumentation and uneven terrain"
+  },
+  "character": {
+   "build": "naturally athletic, toned and graceful build, approximately 61 kg, balanced stance, confident posture, elegant neck and relaxed shoulders",
+   "distinctive_asymmetry": "right eyebrow sits slightly lower and straighter than the left, which carries a subtly higher soft arch",
+   "height_cm": 169,
+   "name": "Dr. Ruth Bennett",
+   "role": "experimental quantum physicist and instrumentation specialist; Ryan Cole's romantic partner and professional equal"
+  },
+  "character_id": "@ruth_bennett",
+  "face": {
+   "bone_structure": "harmonious, photogenic oval face with high well-defined cheekbones, a clean jawline tapering softly without losing definition, and a softly rounded chin; naturally attractive bare-faced cast bone structure without makeup or retouching",
+   "expression_default": "neutral, mouth closed, calm, direct gaze",
+   "eyebrows": "defined medium-dark brown brows matching her darker roots, individual textured hairs with a soft natural arch",
+   "eyes": "almond-shaped warm medium-to-deep brown eyes with subtle amber-brown inner depth and a dark limbal ring, bright intelligent alert gaze, natural medium-long dark lashes",
+   "face_lock": "Face matches char_PE_ruth-bennett_portrait_v001.jpg 100 percent in every frame, in wide shots, in motion blur, and in close-up. Preserve her cast bone structure and natural bare-faced attractiveness strictly without post-casting beautification, makeup, cosmetic smoothing, glamour lighting, or symmetrisation.",
+   "lips": "medium-full natural bare muted-rose lips with a defined cupid's bow, slightly fuller lower lip, fine vertical creases, matte-to-satin unpainted finish",
+   "nose": "straight refined nose with a narrow-to-moderate bridge and a softly rounded tip"
+  },
+  "foundation_image": {
+   "base": "char_PE_ruth-bennett_portrait_v001.jpg",
+   "framing": "head and shoulders studio portrait on plain light grey seamless background (#D6D6D6), as filed in char_PE_ruth-bennett_portrait_v001.jpg",
+   "generation_policy": "Do not generate a new foundation face, scene, or story-wardrobe portrait. Use the filed approved Prompt Zero portrait char_PE_ruth-bennett_portrait_v001.jpg unedited as the foundation and primary face identity reference.",
+   "lens": "85mm portrait lens, as captured in char_PE_ruth-bennett_portrait_v001.jpg",
+   "rule": "Prompt Zero first, foundation locked directly from the filed approved portrait without regeneration, sheets and movement downstream.",
+   "status": "filed_unedited_prompt_zero_portrait",
+   "wardrobe_scope_note": "The charcoal Prompt Zero crew-neck top worn in char_PE_ruth-bennett_portrait_v001.jpg is base clothing only and never carries into locked story wardrobe or scripted costume states."
+  },
+  "hair": {
+   "color": "medium chestnut brown with warm lighter-brown strands, slightly darker natural roots, no grey",
+   "cut": "centre parting, gathered into a loose low bun at the nape with wispy face-framing strands around the temples, cheeks and neck, natural rounded hairline with fine baby hairs",
+   "movement": "individual strands and loose wisps move separately, fine flyaways in air movement, no helmet hair",
+   "texture": "thick, healthy, glossy medium-weight hair with a soft natural wave"
+  },
+  "identity_contract": "Enforce two_step_workflow.character_identity_contract and its pre-output QC gate before returning this template.",
+  "negative_prompt": "plastic skin, airbrushed skin, wax skin, porcelain skin, beauty filter, beauty retouching, skin smoothing, post-casting face reshaping, symmetrical face, visible makeup, makeup look, lipstick, lip gloss, mascara, glamour lighting, revealing clothing, sexualized presentation, doll eyes, extra fingers, deformed hands, warped face, glasses, rings, earrings, jewellery, helmet, scar, heavy freckling, grey hair, CGI, 3D render, illustration, cartoon, oversaturated, glossy AI look, text, logo, watermark",
+  "permanent_id": "char_PE_ruth-bennett",
+  "permanent_identity_accessories": "none",
+  "pipeline_version": "16.3",
+  "provenance_and_approval": {
+   "approval_status": "locked and filed. Portrait v001, turnaround v002 and FACS v001 approved by Frankie on 2026-12-16; bunker wardrobe design and construction (including left-knee repair patch) and voice casting choice approved; turnaround v001 is rejected fault evidence and never a reference; separate graphite expedition suit design remains pending its dedicated shared asset lock with Ryan. Identity v003 is a wording-only correction of v002, with no change to face, wardrobe, voice or behaviour.",
+   "casting_and_design_choices": [
+    "APPROVED Prompt Zero casting fill: strikingly attractive natural leading-actor screen presence, bare-faced and unretouched (never makeup, glamour lighting or sexualized presentation); toned graceful athletic build, confident posture, elegant neck, relaxed shoulders; capable working hands with short unpolished nails",
+    "APPROVED bunker wardrobe design and construction choices (not canon): dark charcoal trouser shade; plain black webbing belt with matte black buckle through belt loops; mid-height boot height; no glasses, rings, earrings or jewellery; faded navy matte cotton short-sleeve crew-neck T-shirt with ribbed round neckline, relaxed straight fit, sleeves ending at mid-upper arm, no collar/buttons/lapels/pockets/logos; dark charcoal durable matte cotton-blend straight-leg utility trousers with mid-rise closed zip fly and concealed top button, angled front pockets, flat side cargo pockets with stitched flaps; worn matte black leather lace-up mid-height boots with dark laces and practical treaded soles; asymmetric detail: small tonal stitched repair patch just above her left knee",
+    "APPROVED voice casting choice (not canon): clear, warm mezzo-alto register with composed precision and quiet resonance; measured unhurried tempo on technical readings quickening lightly in dry banter with Ryan; neutral North American English accent; analytical, articulate, understated manner softening into subtle warmth and dry humor with Ryan"
+   ],
+   "current_identity_file": "char_PE_ruth-bennett_identity-lock_v003.json",
+   "current_locked_script_revision": "Rev07B",
+   "portrait_observed": [
+    "filed portrait char_PE_ruth-bennett_portrait_v001.jpg controls face identity and supersedes earlier wording where different",
+    "harmonious, photogenic oval face with high well-defined cheekbones, clean jawline tapering softly without losing definition, softly rounded chin, and straight refined nose with narrow-to-moderate bridge and softly rounded tip; bare-faced natural attractiveness without makeup or retouching",
+    "clear, healthy, rested, even-toned light-to-medium complexion with neutral-to-slightly-warm undertone, visible pores, subtle natural capillary warmth on cheeks and nose, faint natural under-eye creases and soft resting nasolabial folds",
+    "one small dark mole on her right lower cheek near the jawline, no scar, no heavy freckling",
+    "almond-shaped warm medium-to-deep brown eyes with subtle amber-brown inner depth and dark limbal ring, natural medium-long dark lashes, defined medium-dark brown brows matching her darker roots",
+    "brow asymmetry reconciliation: portrait shows her right eyebrow (viewer's left) sitting slightly lower and straighter than her left eyebrow (viewer's right, subtly higher soft arch), superseding the earlier Prompt Zero left-brow-lower wording",
+    "medium-full natural bare muted-rose lips with defined cupid's bow, slightly fuller lower lip and fine vertical creases",
+    "medium chestnut brown hair with warm lighter-brown strands, slightly darker natural roots, centre parting, soft natural wave gathered into a loose low bun at the nape with wispy face-framing strands and rounded natural hairline with fine baby hairs, no grey",
+    "no glasses, no earrings, no jewellery; wearing plain dark charcoal matte cotton crew-neck Prompt Zero base top (base clothing only)"
+   ],
+   "source_canon": [
+    "experimental quantum physicist and instrumentation specialist; Ryan Cole's romantic partner and professional equal (role wording only, never numeric age)",
+    "169 cm, approximately 61 kg, naturally athletic build, balanced stance",
+    "oval face, light-to-medium complexion, brown eyes, medium brown hair in a low bun with loose strands around her face",
+    "locked story wardrobe canon garments: faded navy crew-neck T-shirt, dark utility trousers, black lace-up boots",
+    "separate scripted costume state (Rev07B portal/valley): graphite expedition suit (design pending the separate suit asset lock shared with Ryan, with no closure, collar, sleeve, cuff, pocket, fit or fabric specified until that asset is designed and approved), insulated gloves and boots, small slate-blue ID marking, clear full-face mask/respirator with independent air supply, no helmet; separate prop assets: handheld environmental meter and field terminal",
+    "Rev07B behaviour: analytical under pressure, composed and quietly expressive; checks the meter before giving an assessment; raised eyebrow or sideways glance carries private humor and playful side with Ryan; grip tightens around the meter while Ryan's head is through the field; in the valley gaze moves from the familiar ridge to where the town should be; L.U.C.A. cannot rule out biological hazards, no air sample, no clearance, Ryan and Ruth remove their masks together knowingly (all Rev07A continuity deleted)"
+   ]
+  },
+  "realism_locks": [
+   "Photoreal, shot on full-frame camera, true-to-life colour",
+   "Natural light falloff, real fabric weight and creases",
+   "Bare-faced natural attractiveness from cast bone structure and features only — never makeup, glamour lighting, retouching or sexualized presentation",
+   "No CGI look, no 3D render look, no illustration look",
+   "No symmetrical face, no airbrushed skin, no doll eyes"
+  ],
+  "reference_stack": {
+   "if_identity_drifts": "Add a filed reference or tighten the descriptor words. Do not add more lock adjectives.",
+   "optional_extra_references": "None filed. Template 2 singles are never required defaults and may only be added with exact filenames after generation and filing.",
+   "rule": "Text alone cannot guarantee identity. Identity = weighted image references + descriptor. Attach the filed portrait to every generation. The turnaround v002 and FACS v001 below are filed and locked. Rejected turnaround v001 is never attached or claimed as a reference.",
+   "stack": [
+    {
+     "ref": "char_PE_ruth-bennett_portrait_v001.jpg",
+     "status": "filed",
+     "use": "every generation",
+     "weight": "primary - face identity"
+    },
+    {
+     "ref": "char_PE_ruth-bennett_turnaround_v002.jpg",
+     "status": "filed",
+     "use": "body, wardrobe construction, wide and profile shots, and Template 6B wardrobe reference",
+     "weight": "primary - body, wardrobe, wide and profile views"
+    },
+    {
+     "ref": "char_PE_ruth-bennett_facs_v001.jpg",
+     "status": "filed",
+     "use": "expression and performance reference",
+     "weight": "secondary - emotional performance"
+    }
+   ]
+  },
+  "skin_realism": {
+   "hands": "capable working hands, correct finger count, visible knuckles, veins and creases, short unpolished nails",
+   "imperfections": [
+    "one small dark mole on her right lower cheek near the jawline (no scar, no heavy freckling)",
+    "subtle natural capillary warmth on cheeks and nose",
+    "faint natural under-eye creases and soft resting nasolabial folds"
+   ],
+   "subsurface": "soft warm subsurface scattering on ears and nose tip in natural light",
+   "texture": "clear, healthy, rested, even-toned light-to-medium complexion with a neutral-to-slightly-warm undertone, visible pores, fine vellus hair, subtle sheen on nose and forehead, no visible makeup, no retouching, no beauty filter, no plastic smoothing"
+  },
+  "template": "ultra_realistic_character_v4",
+  "use_for": "Stage 1 locked character identity specification for Nano Banana 3, GPT Image 2, Soul 2.0 likeness work, and downstream Seedance / Stage 2–5 descriptors.",
+  "voice": {
+   "accent": "neutral North American English",
+   "manner": "analytical, articulate and understated; delivers instrument readings cleanly without theatrical stress, softening into subtle warmth and dry humor with Ryan",
+   "register": "clear, warm mezzo-alto with composed precision and quiet resonance",
+   "rule": "Approved voice casting choice (not canon), approved by Frankie. Paste this approved voice block unchanged into every audio field.",
+   "tempo": "measured and unhurried during technical readings, quickening lightly in dry banter with Ryan"
+  },
+  "wardrobe_lock": {
+   "asymmetric_detail": "small tonal stitched repair patch just above her left knee on the dark charcoal utility trousers",
+   "construction_rule": "Visible garment construction, never category alone. For every visible garment name colour, fabric, fit, collar type, neckline, closure and button or zip state, lapels, sleeves and cuffs, and pockets where they apply. After Template 2C passes, reconcile the wardrobe wording used downstream to the filed turnaround: its observed construction wins over vague earlier text. If the turnaround conflicts with explicit current canon, flag the conflict and stop instead of silently choosing.",
+   "identity_rule": "The character identity never changes. Clothing does change by context, exactly as scoped below.",
+   "locked_story_wardrobe": "faded navy matte cotton short-sleeve crew-neck T-shirt with a ribbed round neckline, relaxed straight fit, sleeves ending at mid-upper arm, no collar, no buttons or closures, no lapels, no pockets and no logos; dark charcoal durable matte cotton-blend straight-leg utility trousers with a mid-rise closed zip fly and concealed top button, angled front pockets, flat side cargo pockets with stitched flaps, a plain black webbing belt with a matte black buckle through belt loops, and a small tonal stitched repair patch just above her left knee; worn matte black leather lace-up mid-height boots with dark laces and practical treaded soles. No glasses, rings, earrings or jewellery.",
+   "outfit": "faded navy matte cotton short-sleeve crew-neck T-shirt with a ribbed round neckline, relaxed straight fit, sleeves ending at mid-upper arm, no collar, no buttons or closures, no lapels, no pockets and no logos; dark charcoal durable matte cotton-blend straight-leg utility trousers with a mid-rise closed zip fly and concealed top button, angled front pockets, flat side cargo pockets with stitched flaps, a plain black webbing belt with a matte black buckle through belt loops, and a small tonal stitched repair patch just above her left knee; worn matte black leather lace-up mid-height boots with dark laces and practical treaded soles. No glasses, rings, earrings or jewellery.",
+   "prompt_zero_base_clothing": "plain dark charcoal matte cotton short-sleeve crew-neck top with a neat ribbed round neckline, no collar, no buttons or closures, no lapels, no pockets and no logos — base portrait only, out of story",
+   "rule": "A reference sheet shows the locked story wardrobe, or one named costume state, identical in every panel. A shot uses the costume state the current script (Rev07B) and shot require. Prompt Zero base clothing never appears as story wardrobe and never overrides a costume state. The expedition suit state never replaces the locked bunker wardrobe in turnaround or FACS sheets.",
+   "scripted_costume_states": [
+    {
+     "garments_and_gear": "graphite expedition suit, design pending the separate suit asset lock shared with Ryan, with no closure, collar, sleeve, cuff, pocket, fit or fabric specified until that asset is designed and approved; insulated gloves and boots; small slate-blue ID marking; clear full-face mask/respirator with independent air supply (removed knowingly together with Ryan in the valley); no helmet",
+     "separate_prop_assets": [
+      "handheld environmental meter",
+      "field terminal"
+     ],
+     "state_id": "portal_expedition_suit_rev07b",
+     "when_required": "Rev07B portal crossing and valley exterior sequences only; never replaces locked_story_wardrobe on turnaround or FACS sheets"
+    }
+   ]
+  }
+ }
+}
