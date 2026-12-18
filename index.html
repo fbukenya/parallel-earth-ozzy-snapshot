@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Parallel Earth: production snapshot for Ozzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--bg:#0b1118;--panel:#131d28;--panel2:#182636;--line:#2b3d52;--ink:#f2f6f9;--mut:#b8c7d4;--teal:#7fe3d8;--amber:#ffc46b;--red:#ff9a8a;--green:#8fe6ae;--blue:#9cc8ff;--violet:#cdb4ff}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:19px;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.02;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(38px,6vw,58px);text-transform:uppercase}
+h3{font-size:30px}
+p{margin:0}
+a{color:var(--teal)}
+code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.86em;overflow-wrap:anywhere}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 8px;scroll-margin-top:76px}
+.lede{color:var(--mut);font-size:21px;max-width:760px;margin-top:10px}
+.kicker{color:var(--teal);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px;margin-bottom:8px}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,13,19,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;flex-wrap:wrap;align-items:center;padding-top:8px;padding-bottom:8px}
+nav b{font-family:"Barlow Condensed";font-size:24px;letter-spacing:.06em;margin-right:14px}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 13px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--panel2);color:var(--teal)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.hero{position:relative;min-height:0;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,14,.92) 0%,rgba(5,9,14,.72) 46%,rgba(5,9,14,.12) 78%),linear-gradient(0deg,var(--bg),transparent 34%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:44px;padding-bottom:36px}
+.hero h1{font-size:clamp(54px,8vw,96px);text-transform:uppercase;letter-spacing:.005em}
+.hero h1 span{color:var(--teal)}
+.hero .sub{font-size:clamp(20px,3vw,26px);max-width:640px;color:#e3edf4;margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{background:rgba(10,18,27,.88);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600}
+.pill b{color:var(--amber)}
+.caption{color:#93a7b8;font-size:15px;margin-top:18px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin-bottom:8px}
+.card p,.card li{color:var(--mut)}
+.big{font-family:"Barlow Condensed";font-size:64px;line-height:1;font-weight:700}
+.label{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.job-ozzy{border-color:#2f6b64;background:linear-gradient(160deg,#12302f,#101c26)}
+.job-frankie{border-color:#6b532f;background:linear-gradient(160deg,#2e2412,#141c26)}
+.who{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.job-ozzy .who{color:var(--teal)} .job-frankie .who{color:var(--amber)}
+.status{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:16px;border:1.5px solid;border-radius:999px;padding:3px 13px;white-space:nowrap}
+.s-locked{color:var(--green);border-color:var(--green)} .s-in-progress{color:var(--teal);border-color:var(--teal)}
+.s-in-review{color:var(--blue);border-color:var(--blue)} .s-blocked{color:var(--red);border-color:var(--red)}
+.s-not-started{color:var(--mut);border-color:#5a7189} .s-test{color:var(--violet);border-color:var(--violet)}
+.s-approved{color:var(--green);border-color:var(--green)} .s-on-hold{color:var(--amber);border-color:var(--amber)}
+.char{margin-top:34px}.charhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:.72fr 1.6fr;gap:18px;align-items:start}.sheets{display:grid;gap:18px}
+figure.assetimg{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+figure.assetimg img{display:block;width:100%;height:auto;background:#d6d6d6}
+figure.assetimg figcaption{padding:16px 18px 18px}figure.assetimg figcaption p{color:var(--mut)}
+.dl{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;background:var(--teal);color:#06201d;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 18px}
+.dl:hover{filter:brightness(1.08)}
+.flow{display:grid;gap:16px;margin-top:26px}.flowcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.flowcard .top{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.flowcard .n{font-family:"Barlow Condensed";font-size:34px;font-weight:700;width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:var(--teal);color:#06201d;display:flex;align-items:center;justify-content:center}
+.hands{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+.hand{background:#0d1620;border:1px solid var(--line);border-radius:14px;padding:16px}.hand b{display:block;margin-bottom:6px}.hand p{color:var(--mut)}
+@media(max-width:860px){.gal,.hands{grid-template-columns:1fr}}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:26px 0 0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:58px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;align-items:start}
+ol.steps li:before{content:counter(s);font-family:"Barlow Condensed";font-size:34px;font-weight:700;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#06201d;display:flex;align-items:center;justify-content:center}
+ol.steps b{font-size:21px}
+ol.steps p{color:var(--mut)}
+.track{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin:20px 0 8px}
+.track i{height:16px;border-radius:5px;background:#26384c}
+.track i.done{background:var(--green)} .track i.now{background:var(--teal);box-shadow:0 0 0 2px #0b1118,0 0 0 4px var(--teal)}
+button,select,input{font:inherit}
+.btn{background:var(--teal);color:#06201d;border:0;border-radius:12px;padding:13px 22px;font-weight:700;cursor:pointer;min-height:52px}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.copybtn{background:#0d1620;color:var(--teal);border:1px solid var(--line);border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+.copybtn:hover{border-color:var(--teal)}
+.filerow{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#0d1620;border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 18px;margin-top:10px}
+.good{border-color:#2c5c40}.bad{border-color:#6e3a32}
+.mark{font-weight:700}.mark.g{color:var(--green)}.mark.b{color:var(--red)}
+input[type=search],input[type=number],select{width:100%;background:#0d1620;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:56px;font-size:19px}
+label.f{display:block;font-weight:700;margin-bottom:16px}
+label.f span{display:block;margin-bottom:7px}
+label.f small{color:var(--mut);font-weight:400}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.tabs button,.chip{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:11px 20px;font-weight:700;cursor:pointer;min-height:50px}
+.tabs button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--teal);color:#06201d;border-color:var(--teal)}
+.output{background:#07131a;border:2px solid var(--teal);border-radius:16px;padding:22px;margin-top:20px}
+.output .mono{font-size:clamp(18px,3vw,24px);color:var(--teal);font-weight:600}
+.warn{background:#2a1d0c;border:1px solid #7a5a22;border-radius:14px;padding:18px 20px;color:#ffe1ae;margin-top:16px}
+.timeline{margin-top:30px;display:grid;gap:0}
+.mile{display:grid;grid-template-columns:86px 1fr;gap:20px;position:relative;padding:0 0 18px}
+.mile:before{content:"";position:absolute;left:42px;top:78px;bottom:-2px;width:3px;background:var(--line)}
+.mile:last-child:before{display:none}
+.mnum{width:86px;height:86px;border-radius:50%;border:3px solid var(--line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Barlow Condensed";font-weight:700;font-size:30px;z-index:1}
+.mnum small{font-size:17px;line-height:1}
+.mile.now .mnum{border-color:var(--teal);color:var(--teal);background:#0e2a2a}
+.mile.done .mnum{border-color:var(--green);color:var(--green)}
+.mile .card{padding:20px 24px}
+.mile .head{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.done-when{margin-top:10px;color:var(--mut)} .done-when b{color:var(--ink)}
+.seq{margin-top:18px}
+.seqhead{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.seqhead .mono{color:var(--amber);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.shot{background:#0d1620;border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+.shot b{font-family:"Barlow Condensed";font-size:26px;letter-spacing:.04em}
+.shot .st{font-size:15px;color:var(--mut);font-weight:600}
+.segs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px}
+.segs i{height:9px;border-radius:3px;background:#26384c}
+.segs i:first-child{background:#425a74}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:22px}
+.asset .id{color:var(--amber);margin:6px 0 10px}
+.asset .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.owner{font-weight:700;color:var(--ink)}
+.tree{background:#0a131c;border:1px solid var(--line);border-radius:16px;padding:24px;overflow-x:auto}
+.tree pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:"IBM Plex Mono",monospace;font-size:16.5px;line-height:1.75;color:#cfe0ec}
+.tree .d{color:var(--teal);font-weight:600}.tree .c{color:#8ba2b6}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+td,th{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:15px;letter-spacing:.1em;text-transform:uppercase}
+ul.plain{margin:12px 0 0;padding-left:24px} ul.plain li{margin:8px 0;color:var(--mut)} ul.plain b{color:var(--ink)}
+.check{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.check li{display:grid;grid-template-columns:34px 1fr;gap:12px;color:var(--mut)}
+.check li:before{content:"▢";font-size:26px;color:var(--teal);line-height:1.1}
+.check b{color:var(--ink)}
+#results{margin-top:12px;display:grid;gap:8px}
+#results a{display:flex;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--ink);text-decoration:none;font-weight:600}
+#results a:hover{border-color:var(--teal)}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut)}
+.flash{animation:fl 1.6s}@keyframes fl{0%,60%{box-shadow:0 0 0 3px var(--amber)}100%{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flash{animation:none}}
+@media(max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}body{font-size:18px}.mile{grid-template-columns:64px 1fr;gap:14px}.mnum{width:64px;height:64px;font-size:24px}.mile:before{left:31px;top:66px}.hero{min-height:0}nav a{padding:7px 9px;font-size:16px;min-height:40px}nav b{display:none}.brief{grid-template-columns:1fr 1fr!important}.tree pre{font-size:14px}.hero .wrap{padding-top:22px;padding-bottom:22px}.hero h1{font-size:46px}.hero .sub{font-size:18px;margin-top:6px}.pills{margin-top:12px;gap:6px}.pill{padding:5px 11px;font-size:15px}.brief{margin-top:14px;gap:8px}.brief div{padding:11px}.brief p{font-size:15.5px}.caption{font-size:13px;margin-top:10px}section{padding-top:48px}.filerow{align-items:flex-start;flex-direction:column}.track{gap:3px}}
+.brief{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}.brief div{background:rgba(8,15,22,.9);border:1px solid var(--line);border-radius:14px;padding:16px}.brief b{display:block;font-size:14px;letter-spacing:.11em;text-transform:uppercase;margin-bottom:6px}.brief p{font-size:17px;line-height:1.4;color:#dbe7f0}
+</style>
+</head>
+<body>
+<nav aria-label="Page sections"><div class="wrap">
+<b>PE</b>
+<a href="#overview">Overview</a><a href="#gallery">Gallery</a><a href="#workflow">Workflow</a><a href="#reference">Start here</a><a href="#builder">Builder</a><a href="#journey">Journey</a><a href="#shots">Shots</a><a href="#assets">Assets</a><a href="#attention">Attention</a>
+</div></nav>
+
+<header class="hero">
+<img src="assets/img-b5a7444c1653.webp" alt="Painted mood artwork of an empty underground chamber with a huge circular portal ring and an opaque glowing field">
+<div class="wrap">
+<p class="kicker">Production snapshot &middot; 16 December 2026 &middot; Rev07B</p>
+<h1>Parallel <span>Earth</span></h1>
+<p class="sub">Hi Ozzy. Where the film stands, what is locked, what is on hold, and how to name everything.</p>
+<div class="pills">
+<span class="pill">We are at <b>M2, Character lock</b></span>
+<span class="pill"><b>2 of 13</b> milestones locked</span>
+<span class="pill"><b>66</b> shots in <b>10</b> sequences</span>
+<span class="pill">Character workflow <b>v16.4</b></span>
+</div>
+<div class="brief">
+<div><b style="color:var(--green)">✓ Locked and filed</b><p>Ryan Cole, Helen Ward and Ruth Bennett. Nine images in the gallery.</p></div>
+<div><b style="color:var(--amber)">⏸ On hold</b><p>Nina Park. Assigned to nobody. Do not start.</p></div>
+<div><b style="color:var(--red)">Needs attention</b><p>No helmet in Rev07B, and the valley scale still to settle.</p></div>
+<div><b style="color:var(--teal)">Next step</b><p>No new character work until a Nina restart is agreed.</p></div>
+</div>
+<p class="caption">Artwork above is mood only. It is not a production reference and nothing in it is locked.</p>
+</div></header>
+
+<main class="wrap">
+<section id="overview">
+<p class="kicker">Where we are</p>
+<h2>Characters first. Everything else waits.</h2>
+<p class="lede">The story and the full breakdown are locked. Three of the four characters are locked and filed. Nina Park is on hold, assigned to nobody, and should not be started. Costume, places, storyboards and shots come after character lock is complete, in order, so nobody builds on a face that might still change.</p>
+<div class="track" id="track" aria-label="Milestone progress: M0 and M1 locked, M2 in progress, M3 to M12 not yet done"></div>
+<p style="color:var(--mut)"><span class="mark g">■ Locked</span> M0 Canon, M1 Breakdown &nbsp;&middot;&nbsp; <span style="color:var(--teal);font-weight:700">■ Now</span> M2 Character lock &nbsp;&middot;&nbsp; ■ Still to come M3 to M12. That is 2 of 13 milestones locked, about 15 percent.</p>
+
+<div class="grid g4" style="margin-top:28px">
+<div class="card"><p class="big">3<span style="color:var(--mut);font-size:34px"> / 4</span></p><p class="label">Characters locked</p><p style="margin-top:8px">Ryan, Helen and Ruth are locked and filed. Nina is on hold and assigned to nobody.</p></div>
+<div class="card"><p class="big">34</p><p class="label">Assets on the list</p><p style="margin-top:8px">4 characters, 14 places, 3 costume pieces, 3 hero props, 10 further props and screens.</p></div>
+<div class="card"><p class="big">66</p><p class="label">Shots, none started</p><p style="margin-top:8px">All 66 shots are mapped. Ink boards start after the asset locks.</p></div>
+<div class="card"><p class="big">0</p><p class="label">Shots locked</p><p style="margin-top:8px">December 10 material was a test run. None of it is locked production.</p></div>
+</div>
+
+<div class="grid g2" style="margin-top:18px">
+<article class="card job-ozzy">
+<p class="who">Ozzy, right now</p>
+<h3 style="font-size:40px;margin-top:6px">No character job</h3>
+<p><span class="status s-on-hold">⏸ Nina on hold</span></p>
+<p style="margin-top:12px">Nina Park is on hold and assigned to nobody, so nothing is waiting on you and she should not be started. If a restart is agreed later, the current v16.4 workflow below is the order to follow.</p>
+<p style="margin-top:12px"><a href="#workflow"><b>See the current v16.4 workflow</b></a></p>
+</article>
+<article class="card job-frankie">
+<p class="who">Done and filed</p>
+<h3 style="font-size:40px;margin-top:6px">Ryan, Helen and Ruth</h3>
+<p><span class="status s-locked">✓ Locked</span></p>
+<p style="margin-top:12px">Each one has a locked portrait, turnaround sheet and expression sheet. All nine original images are in the gallery, ready to download.</p>
+<p style="margin-top:12px"><a href="#gallery"><b>Open the gallery</b></a></p>
+</article>
+</div>
+
+<div class="grid g2" style="margin-top:18px">
+<article class="card">
+<h3>What needs attention</h3>
+<ul class="plain">
+<li><b>Nina is on hold and assigned to nobody.</b> Do not start her. M2 stays open at three of four until a restart is agreed.</li>
+<li><b>No helmet.</b> Rev07B has one clear full-face mask per explorer. A helmet would be a deliberate story change by both of us.</li>
+<li><b>Valley scale.</b> Settle it before the valley is rebuilt. Shot 07 and Shot 44 must share one valley shape.</li>
+</ul>
+<p style="margin-top:14px"><a href="#attention"><b>Read the full list</b></a></p>
+</article>
+<article class="card">
+<h3>Next steps, in order</h3>
+<ul class="plain">
+<li><b>1.</b> Only if a Nina restart is agreed, finish her with the current v16.4 workflow and close M2. Ryan, Helen and Ruth are already locked and filed.</li>
+<li><b>2.</b> Lock the expedition suit and the clear full-face mask.</li>
+<li><b>3.</b> Lock the portal, L.U.C.A. and the survey drone.</li>
+<li><b>4.</b> Build the places, starting with the shared valley shape.</li>
+<li><b>5.</b> Ink storyboard for all 66 shots, then the final storyboard.</li>
+</ul>
+</article>
+</div>
+
+<div class="card" style="margin-top:18px">
+<label class="f" style="margin:0"><span>Find anything on this page</span>
+<input type="search" id="q" placeholder="Try Nina, portal, Shot 26, valley, M5..." autocomplete="off"></label>
+<div id="results" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="gallery">
+<p class="kicker">Filed and approved</p>
+<h2>Character gallery</h2>
+<p class="lede">Every locked character image, in one place. Ryan, Helen and Ruth are locked and filed. Press an image to see it large, or download the full-size original with its exact production filename. These are the only character references to build on.</p>
+
+<article class="char"><div class="charhead"><h3 style="font-size:40px">Ryan Cole</h3><span><span class="status s-locked">✓ Locked and filed</span> <span class="mono" style="color:var(--amber)">char_PE_ryan-cole</span></span></div>
+<div class="gal"><figure class="assetimg"><a href="assets/img-ca34751f2b53.jpg"><img src="assets/img-ca34751f2b53.jpg" alt="Head and shoulders portrait of Ryan Cole on a plain light grey background" decoding="async"></a><figcaption><h3>Ryan Cole portrait <span style="color:var(--mut);font-size:20px">v001</span></h3><p>Locked portrait reference for Ryan Cole.</p><p class="mono" style="margin-top:6px">char_PE_ryan-cole_portrait_v001.jpg</p><a class="dl" href="assets/img-ca34751f2b53.jpg" download="char_PE_ryan-cole_portrait_v001.jpg">Download original</a></figcaption></figure><div class="sheets"><figure class="assetimg"><a href="assets/img-320c34960535.jpg"><img src="assets/img-320c34960535.jpg" alt="Eight panel turnaround sheet of Ryan Cole, full body and head views from front, sides and back" decoding="async"></a><figcaption><h3>Ryan Cole turnaround <span style="color:var(--mut);font-size:20px">v001</span></h3><p>Locked turnaround sheet for Ryan Cole.</p><p class="mono" style="margin-top:6px">char_PE_ryan-cole_turnaround_v001.jpg</p><a class="dl" href="assets/img-320c34960535.jpg" download="char_PE_ryan-cole_turnaround_v001.jpg">Download original</a></figcaption></figure><figure class="assetimg"><a href="assets/img-77ab7961df0e.jpg"><img src="assets/img-77ab7961df0e.jpg" alt="Ten expression reference sheet for Ryan Cole" decoding="async"></a><figcaption><h3>Ryan Cole expressions <span style="color:var(--mut);font-size:20px">v001</span></h3><p>Locked expression reference for Ryan Cole.</p><p class="mono" style="margin-top:6px">char_PE_ryan-cole_facs_v001.jpg</p><a class="dl" href="assets/img-77ab7961df0e.jpg" download="char_PE_ryan-cole_facs_v001.jpg">Download original</a></figcaption></figure></div></div></article>
+<article class="char"><div class="charhead"><h3 style="font-size:40px">Helen Ward</h3><span><span class="status s-locked">✓ Locked and filed</span> <span class="mono" style="color:var(--amber)">char_PE_helen-ward</span></span></div>
+<div class="gal"><figure class="assetimg"><a href="assets/img-5a630048427f.jpg"><img src="assets/img-5a630048427f.jpg" alt="Head and shoulders portrait of Helen Ward on a plain light grey background" decoding="async"></a><figcaption><h3>Helen Ward portrait <span style="color:var(--mut);font-size:20px">v001</span></h3><p>Locked portrait reference for Helen Ward.</p><p class="mono" style="margin-top:6px">char_PE_helen-ward_portrait_v001.jpg</p><a class="dl" href="assets/img-5a630048427f.jpg" download="char_PE_helen-ward_portrait_v001.jpg">Download original</a></figcaption></figure><div class="sheets"><figure class="assetimg"><a href="assets/img-6f5dce401310.jpg"><img src="assets/img-6f5dce401310.jpg" alt="Eight panel turnaround sheet of Helen Ward, full body and head views from front, sides and back" decoding="async"></a><figcaption><h3>Helen Ward turnaround <span style="color:var(--mut);font-size:20px">v001</span></h3><p>Locked turnaround sheet for Helen Ward.</p><p class="mono" style="margin-top:6px">char_PE_helen-ward_turnaround_v001.jpg</p><a class="dl" href="assets/img-6f5dce401310.jpg" download="char_PE_helen-ward_turnaround_v001.jpg">Download original</a></figcaption></figure><figure class="assetimg"><a href="assets/img-2d4187ca1764.jpg"><img src="assets/img-2d4187ca1764.jpg" alt="Ten expression reference sheet for Helen Ward" decoding="async"></a><figcaption><h3>Helen Ward expressions <span style="color:var(--mut);font-size:20px">v002</span></h3><p>Locked expression reference for Helen Ward.</p><p class="mono" style="margin-top:6px">char_PE_helen-ward_facs_v002.jpg</p><a class="dl" href="assets/img-2d4187ca1764.jpg" download="char_PE_helen-ward_facs_v002.jpg">Download original</a></figcaption></figure></div></div></article>
+<article class="char"><div class="charhead"><h3 style="font-size:40px">Ruth Bennett</h3><span><span class="status s-locked">✓ Locked and filed</span> <span class="mono" style="color:var(--amber)">char_PE_ruth-bennett</span></span></div>
+<div class="gal"><figure class="assetimg"><a href="assets/img-93df95fbb830.jpg"><img src="assets/img-93df95fbb830.jpg" alt="Head and shoulders portrait of Ruth Bennett on a plain light grey background" decoding="async"></a><figcaption><h3>Ruth Bennett portrait <span style="color:var(--mut);font-size:20px">v001</span></h3><p>Locked portrait reference for Ruth Bennett.</p><p class="mono" style="margin-top:6px">char_PE_ruth-bennett_portrait_v001.jpg</p><a class="dl" href="assets/img-93df95fbb830.jpg" download="char_PE_ruth-bennett_portrait_v001.jpg">Download original</a></figcaption></figure><div class="sheets"><figure class="assetimg"><a href="assets/img-eaacad388c22.jpg"><img src="assets/img-eaacad388c22.jpg" alt="Eight panel turnaround sheet of Ruth Bennett, full body and head views from front, sides and back" decoding="async"></a><figcaption><h3>Ruth Bennett turnaround <span style="color:var(--mut);font-size:20px">v002</span></h3><p>Locked turnaround sheet for Ruth Bennett.</p><p class="mono" style="margin-top:6px">char_PE_ruth-bennett_turnaround_v002.jpg</p><a class="dl" href="assets/img-eaacad388c22.jpg" download="char_PE_ruth-bennett_turnaround_v002.jpg">Download original</a></figcaption></figure><figure class="assetimg"><a href="assets/img-c95000545594.jpg"><img src="assets/img-c95000545594.jpg" alt="Ten expression reference sheet for Ruth Bennett" decoding="async"></a><figcaption><h3>Ruth Bennett expressions <span style="color:var(--mut);font-size:20px">v001</span></h3><p>Locked expression reference for Ruth Bennett.</p><p class="mono" style="margin-top:6px">char_PE_ruth-bennett_facs_v001.jpg</p><a class="dl" href="assets/img-c95000545594.jpg" download="char_PE_ruth-bennett_facs_v001.jpg">Download original</a></figcaption></figure></div></div></article>
+<div class="warn"><b>Nina Park is on hold and assigned to nobody. Do not start her.</b> She has no gallery images. Test faces from December 10 are not here either. If an image is not in this gallery, it is not a locked character reference.</div>
+</section>
+
+<section id="workflow">
+<p class="kicker">Current workflow v16.4 &middot; Prompt Zero to FACS</p>
+<h2>How a character is made</h2>
+<p class="lede">The current v16.4 character workflow in plain production terms. It is here as the agreed order for future character work. Nina remains on hold, assigned to nobody, and should not be started from this page. One character at a time, one stage at a time, and stop at every gate. You do not need to understand the whole system. You only carry the right thing to the right model, then check what comes back.</p>
+<div class="grid g3" style="margin-top:26px">
+<div class="card"><h3 style="color:var(--blue)">Language model</h3><p style="margin-top:8px">The writer and checker. Any chat model that can read attachments. It writes and checks words, one stage at a time.</p></div>
+<div class="card"><h3 style="color:var(--violet)">Image model</h3><p style="margin-top:8px">Pictures only. Any image tool that accepts reference pictures. It gets one finished set of instructions and only the pictures named for that stage.</p></div>
+<div class="card"><h3 style="color:var(--amber)">You</h3><p style="margin-top:8px">The courier. You attach, paste, save and approve. Make one picture, then check it. Never make a pile and hope.</p></div>
+</div>
+<p style="color:var(--mut);margin-top:16px">The model names can change. The jobs do not. If one app contains both kinds of model, still keep the jobs apart: write first, check, then generate. One single command cannot check its own work. A person, or a separate check that did not make the picture, must look at every actual image.</p>
+<p style="color:var(--mut);margin-top:12px"><b style="color:var(--ink)">The handoff is always the same.</b> At every writing stage, the language model needs the stage wording Frankie gives you, plus the brief, written identity and pictures named on that card. The image model gets only the finished picture wording the language model returns, plus the reference pictures named on that card. Do not give the image model the brief, the written identity or Frankie's stage wording.</p>
+<div class="flow">
+<article class="flowcard"><div class="top"><span class="n">1</span><h3>Fill the character brief, once</h3></div><p style="color:var(--mut)">One short brief per character, filled in before any picture is made: the permanent ID, the current script revision, what the script actually says, what we are choosing ourselves, what is still undesigned, the story outfit, and the exact filename to use at each stage. Write none or undesigned where that is the truth. Never leave a mystery blank.</p>
+<div class="hands"><div class="hand"><b style="color:var(--blue)">Language model gets</b><p>Nothing yet. You fill this in.</p></div><div class="hand"><b style="color:var(--violet)">Image model gets</b><p>Nothing.</p></div><div class="hand"><b style="color:var(--amber)">Gate. Stop here and check</b><p>Stop if the ID, revision or a filename is missing. Ask one plain question. Nobody guesses a missing fact.</p></div></div></article>
+<article class="flowcard"><div class="top"><span class="n">2</span><h3>Prompt Zero: one plain portrait</h3></div><p style="color:var(--mut)">One person, head and shoulders, facing camera, neutral face, plain light grey background. Nothing fancy. This face becomes the fixed point everything else must match. The plain top in the portrait is a clearly different colour from the story top, so the colours can never bleed into each other later.</p>
+<div class="hands"><div class="hand"><b style="color:var(--blue)">Language model gets</b><p>The brief, plus the stage wording Frankie gives you. It writes the portrait instructions.</p></div><div class="hand"><b style="color:var(--violet)">Image model gets</b><p>Only the checked portrait instructions. No reference pictures for a new face.</p></div><div class="hand"><b style="color:var(--amber)">Gate. Stop here and check</b><p>Make one picture, then look at it full size. A person must approve the actual face before anything else starts.</p></div></div></article>
+<article class="flowcard"><div class="top"><span class="n">3</span><h3>Written identity</h3></div><p style="color:var(--mut)">One clean written description taken from the approved portrait: face, hair, marks, permanent accessories, and the story outfit garment by garment, with colour, fabric, collar, neckline, closure, sleeves and pockets named. Suits, masks, props and places that nobody has designed yet stay undesigned. They are named, never invented.</p>
+<div class="hands"><div class="hand"><b style="color:var(--blue)">Language model gets</b><p>The stage wording Frankie gives you, plus the brief, the approved portrait, and the checked portrait wording.</p></div><div class="hand"><b style="color:var(--violet)">Image model gets</b><p>Nothing. No picture is made at this stage.</p></div><div class="hand"><b style="color:var(--amber)">Gate. Stop here and check</b><p>Check the words match the portrait, script facts and our own choices are kept apart, and nothing undesigned has been quietly designed.</p></div></div></article>
+<article class="flowcard"><div class="top"><span class="n">4</span><h3>Turnaround sheet</h3></div><p style="color:var(--mut)">The same person in exactly 8 panels: full body front, left, right and back on top, head front, left, right and rear below. One story outfit in every panel, including the back. The portrait controls the face only. Its plain top and its colour are ignored and replaced by the story outfit.</p>
+<div class="hands"><div class="hand"><b style="color:var(--blue)">Language model gets</b><p>The stage wording Frankie gives you, plus the brief, the written identity, and the approved portrait.</p></div><div class="hand"><b style="color:var(--violet)">Image model gets</b><p>Only the finished turnaround wording returned by the language model, plus the approved portrait.</p></div><div class="hand"><b style="color:var(--amber)">Gate. Stop here and check</b><p>Check every panel: same person, right story colour, same collar and closure, one-sided details on the correct side, eight exact labels and no other text.</p></div></div></article>
+<article class="flowcard"><div class="top"><span class="n">5</span><h3>FACS expression sheet</h3></div><p style="color:var(--mut)">Ten clear faces, five across and two down: neutral, anger, contempt, disgust, fear, sadness, surprise, polite smile, genuine smile and shame. The portrait says who they are. The turnaround says what they wear. Neither one controls the expression.</p>
+<div class="hands"><div class="hand"><b style="color:var(--blue)">Language model gets</b><p>The stage wording Frankie gives you, plus the brief, the written identity, the approved portrait, and the passed turnaround.</p></div><div class="hand"><b style="color:var(--violet)">Image model gets</b><p>Only the finished expression wording returned by the language model, plus the portrait for the face and the turnaround for the outfit.</p></div><div class="hand"><b style="color:var(--amber)">Gate. Stop here and check</b><p>Cover the captions, shrink the sheet, and name all ten faces. Contempt must be clearly one-sided and sadness clearly sad. A changed collar fails the whole sheet.</p></div></div></article>
+<article class="flowcard"><div class="top"><span class="n">6</span><h3>Lock the character</h3></div><p style="color:var(--mut)">Say exactly which filed files are current: portrait, turnaround and expression sheet, with their real version numbers. Nothing more is designed here.</p>
+<div class="hands"><div class="hand"><b style="color:var(--blue)">Language model gets</b><p>The stage wording Frankie gives you, plus the brief, the written identity, and the three filed pictures.</p></div><div class="hand"><b style="color:var(--violet)">Image model gets</b><p>Nothing.</p></div><div class="hand"><b style="color:var(--amber)">Gate. Stop here and check</b><p>Only lock after the expression sheet passes and a person approves the finished character. A planned or failed file is never listed as current.</p></div></div></article>
+</div>
+<div class="grid g2" style="margin-top:22px">
+<article class="card"><h3><span class="mark g">✓</span> Always</h3><ul class="plain">
+<li>Attach only what the stage names.</li>
+<li>Check the words before you generate.</li>
+<li>One picture, then check the actual picture full size.</li>
+<li>If it fails, name the one fault, fix only that fault, and give the next try the next version number.</li>
+<li>Stop and ask when a fact is missing.</li></ul></article>
+<article class="card"><h3><span class="mark b">✕</span> Never</h3><ul class="plain">
+<li>Never hand the image model the brief or the whole system. One stage only.</li>
+<li>Never let a model invent a missing fact, suit, mask, prop or place.</li>
+<li>Never skip the face approval gate.</li>
+<li>Never overwrite or reuse a failed version, and never blind-retry the same words and hope.</li>
+<li>Never call a character locked before the expression sheet passes and a person approves.</li></ul></article>
+</div>
+<div class="card" style="margin-top:18px"><h3>Planned, filed, failed</h3>
+<p style="margin-top:10px"><b style="color:var(--ink)">Planned</b> is named in the brief and does not exist yet, so it is never attached. <b style="color:var(--ink)">Filed</b> was made, checked and saved with its exact name, so it is safe to attach. <b style="color:var(--ink)">Failed</b> stays failed: the next try gets the next version number, every time.</p></div>
+</section>
+
+<section id="reference">
+<p class="kicker">The easy reference</p>
+<h2>Start here, every time</h2>
+<p class="lede">The same seven steps for every file, whoever makes it. If you only read one part of this page, read this.</p>
+<ol class="steps">
+<li><div><b>Check your job on this page.</b><p>One job at a time, in the order above. If something is on hold, do not start it. If something earlier is not locked yet, the later work waits.</p></div></li>
+<li><div><b>Find the permanent ID.</b><p>Every character, place, prop and shot already has one ID that never changes. You never need to invent a name. The full list is below, and the filename builder knows the IDs and stops on-hold work.</p></div></li>
+<li><div><b>Make the assigned file.</b><p>Work however suits you. The name of your working file does not matter until you are ready to send it.</p></div></li>
+<li><div><b>Name it with the filename builder.</b><p>Pick what it is, pick what kind of file, set the version number, press Copy. Paste that as the filename. No typing, no guessing.</p></div></li>
+<li><div><b>Use the next version number. Never overwrite.</b><p>For a new file, the first send is <code>v001</code>. A changed file moves to the next number. The builder stops locked character references, so never go backwards or reuse a version. Old versions stay exactly as they were.</p></div></li>
+<li><div><b>Send it to Frankie and say what changed.</b><p>One plain sentence is enough, for example: valley plate v002, ridge lowered.</p></div></li>
+<li><div><b>Wait for the word.</b><p>Frankie marks it approved, locked, or changes requested. The status lives here, not in the filename, so you never rename a file to say it is approved.</p></div></li>
+</ol>
+
+<h2 style="margin-top:64px">Naming, in plain English</h2>
+<p class="lede">A filename answers four questions, always in the same order: what is it, what kind of file is it, which version, and what type of file.</p>
+<div class="card" style="margin-top:22px">
+<p class="mono" style="font-size:clamp(17px,2.6vw,23px);line-height:2"><span style="color:var(--amber)">char_PE_ruth-bennett</span>_<span style="color:var(--teal)">turnaround</span>_<span style="color:var(--violet)">v002</span>.<span style="color:var(--blue)">jpg</span></p>
+<ul class="plain">
+<li><b style="color:var(--amber)">char_PE_ruth-bennett</b> is the permanent ID. Character, Parallel Earth, Ruth Bennett.</li>
+<li><b style="color:var(--teal)">turnaround</b> is the kind of file.</li>
+<li><b style="color:var(--violet)">v002</b> is the version. Always three digits.</li>
+<li><b style="color:var(--blue)">jpg</b> is the file type your program saved.</li>
+</ul>
+<p style="margin-top:14px;color:var(--mut)">Underscores <code>_</code> separate the parts. Hyphens <code>-</code> stay inside plain names, like <code>ruth-bennett</code>. Shots work the same way: <code>PE_SQ04_SH026_video_v002.mp4</code> is Parallel Earth, sequence 4, shot 26, video, version 2.</p>
+</div>
+
+<p style="color:var(--mut);margin-top:16px">The examples below show the shape of a name. They do not mean every example file exists or is assigned. The gallery is the filed character set.</p>
+<div class="grid g2" style="margin-top:18px">
+<div class="card"><h3><span class="mark g">✓</span> Right</h3><div id="goodnames"></div></div>
+<div class="card"><h3><span class="mark b">✕</span> Wrong, and why</h3>
+<div class="filerow bad"><div><code>Portal FINAL.png</code><p style="color:var(--mut);font-size:16px">Spaces, and the word final. Nothing is ever final in a filename.</p></div></div>
+<div class="filerow bad"><div><code>portal-latest-v1.png</code><p style="color:var(--mut);font-size:16px">No permanent ID, the word latest, and v1 instead of v001.</p></div></div>
+<div class="filerow bad"><div><code>prop_PE_hero01-portal_hero_open_v001 (2).png</code><p style="color:var(--mut);font-size:16px">A copy of v001. A changed file is v002, never a bracket.</p></div></div>
+<div class="filerow bad"><div><code>ozzy-portal-good-one-dec.png</code><p style="color:var(--mut);font-size:16px">No artist names, no dates, no opinions in filenames.</p></div></div>
+<div class="filerow bad"><div><code>PE_shot26_approved.mp4</code><p style="color:var(--mut);font-size:16px">Approval lives on this page, not in the name. And shots are SH026.</p></div></div>
+</div></div>
+
+<div class="warn"><b>The five hard rules.</b> No spaces. No final, latest, new, approved, good or real. Versions are always v001, v002, v003. Never overwrite a sent version. Test material stays a test, it never becomes the real thing by being renamed.</div>
+
+<p style="color:var(--mut);margin-top:14px">Sending a changed file later? Keep the permanent ID and file kind, and move only the version number forward. If your program saves a JPG instead of a PNG, keep the rest of the name and let the ending be <code>.jpg</code>.</p>
+
+<h2 style="margin-top:64px">Every permanent ID</h2>
+<p class="lede">One asset, one ID, forever. Numbers never get reused, even if something is dropped. Press any ID to copy it.</p>
+<div id="ids"></div>
+<div class="card" style="margin-top:18px">
+<h3>Sequences and shots</h3>
+<p style="margin-top:8px">Shots keep their Rev07B numbers, 01 to 66, written with three digits. The pattern is <code>PE_SQ04_SH026</code>. If we ever insert a shot it gets a letter, <code>PE_SQ04_SH026A</code>, and nothing else is renumbered. If a shot is removed, its number is retired and never used again.</p>
+<div id="seqids"></div>
+</div>
+
+<h2 style="margin-top:64px">Where files live</h2>
+<p class="lede">One folder shape for the whole film. Folders help browsing, but the filename must still make sense if the file is copied out on its own.</p>
+<div class="tree" style="margin-top:22px"><pre><span class="d">parallel-earth/</span>
+  <span class="d">00-canon/</span>        <span class="c">screenplay, story bible, shot list</span>
+  <span class="d">01-production/</span>   <span class="c">registers and this standard</span>
+  <span class="d">02-assets/</span>
+    <span class="d">characters/</span>   <span class="c">locked character references</span>
+    <span class="d">costume/</span>      <span class="c">suits and the clear mask</span>
+    <span class="d">locations/</span>
+    <span class="d">props/</span>        <span class="c">portal, L.U.C.A., drone and the rest</span>
+    <span class="d">graphics/</span>
+    <span class="d">vfx/</span>
+  <span class="d">03-storyboard/</span>   <span class="c">ink boards, then final boards</span>
+  <span class="d">04-animatic/</span>
+  <span class="d">05-shots/</span>
+    <span class="d">SQ01/</span> ... <span class="d">SQ10/</span>  <span class="c">one folder per sequence</span>
+  <span class="d">06-edit/</span>
+  <span class="d">07-sound/</span>
+  <span class="d">08-finishing/</span>
+  <span class="d">09-masters/</span>
+  <span class="d">99-archive/</span>      <span class="c">old and retired material</span></pre></div>
+
+<h2 style="margin-top:64px">The status words</h2>
+<p class="lede">Only these words, always with a symbol, never colour alone.</p>
+<div class="card" style="margin-top:20px;padding-top:8px"><table>
+<thead><tr><th>Word</th><th>What it means</th></tr></thead><tbody id="statuswords"></tbody></table></div>
+
+<div class="grid g2" style="margin-top:28px">
+<article class="card">
+<h3>Before you send a file</h3>
+<ul class="check">
+<li><span><b>The name came from the builder,</b> and the builder did not stop it as locked or on hold.</span></li>
+<li><span><b>The version is the next number</b> for that file. Nothing reused or overwritten.</span></li>
+<li><span><b>It is the full size original,</b> not a screenshot or a shrunken copy.</span></li>
+<li><span><b>One sentence with it</b> saying what it is and what changed.</span></li>
+<li><span><b>Send it to Frankie.</b> He files it and updates this page.</span></li>
+</ul>
+</article>
+<article class="card">
+<h3>What locked really means</h3>
+<p style="margin-top:10px"><b style="color:var(--ink)">Approved</b> means a person accepted that version.</p>
+<p style="margin-top:10px"><b style="color:var(--ink)">Locked</b> means later work may depend on it. Changing a locked file needs a clear decision from both of us, plus a new version number. Nobody quietly edits a locked file.</p>
+<p style="margin-top:10px"><b style="color:var(--ink)">Test</b> means exploration. Useful to look at, never to build on. All the December 10 material is test.</p>
+</article>
+</div>
+</section>
+
+<section id="builder">
+<p class="kicker">No typing, no guessing</p>
+<h2>Filename builder</h2>
+<p class="lede">Pick from the lists and the correct name builds itself. It cannot produce spaces, the words final or latest, or a badly padded version number. It also stops on-hold Nina work and locked character references. The starting selections are examples, not assignments.</p>
+<div class="tabs" role="group" aria-label="What are you naming">
+<button id="tab-asset" aria-pressed="true">A character, place or prop</button>
+<button id="tab-shot" aria-pressed="false">A shot</button>
+</div>
+<div class="card">
+<div id="assetform" class="grid g2">
+<label class="f"><span>1. What is it?</span><select id="b-asset"></select></label>
+<label class="f"><span>2. What kind of file?</span><select id="b-deliv"></select></label>
+<label class="f"><span>3. State <small>(only if the picture really differs)</small></span><select id="b-state"></select></label>
+<label class="f"><span>4. Version number <small>(1 only for a genuinely new file)</small></span><input type="number" id="b-ver" min="1" max="999" value="1"></label>
+<label class="f"><span>5. File type</span><select id="b-ext"><option>png</option><option>jpg</option><option>mp4</option><option>mov</option><option>wav</option><option>md</option></select></label>
+</div>
+<div id="shotform" class="grid g2" hidden>
+<label class="f"><span>1. Which shot?</span><select id="s-shot"></select></label>
+<label class="f"><span>2. What kind of file?</span><select id="s-task"></select></label>
+<label class="f"><span>3. Version number <small>(1 for the first send)</small></span><input type="number" id="s-ver" min="1" max="999" value="1"></label>
+<label class="f"><span>4. File type</span><select id="s-ext"><option>png</option><option>jpg</option><option>mp4</option><option>mov</option><option>wav</option><option>md</option></select></label>
+</div>
+<div class="output">
+<p class="label">Your filename</p>
+<p class="mono" id="b-out" style="margin:8px 0 16px"></p>
+<button class="btn" id="b-copy">Copy the filename</button>
+<span id="b-msg" role="status" style="margin-left:12px;font-weight:700;color:var(--green)"></span>
+</div>
+<div class="warn" id="b-warn"></div>
+</div>
+</section>
+
+<section id="journey">
+<p class="kicker">M0 to M12</p>
+<h2>The whole journey</h2>
+<p class="lede">Thirteen milestones, in order, each with a plain definition of done. We are at M2, with Nina on hold and assigned to nobody. Later stages marked blocked are not in trouble, they are simply waiting their turn.</p>
+<div class="timeline" id="timeline"></div>
+</section>
+
+<section id="shots">
+<p class="kicker">10 sequences &middot; 66 shots</p>
+<h2>Every shot</h2>
+<p class="lede">All 66 shots are mapped and none has started. That is correct for now: ink boards come after the characters, costume, props and places are locked.</p>
+<div class="card" style="margin-top:20px">
+<p><b>Reading a shot tile.</b> <span style="color:var(--mut)">The six bars are the six stages, left to right:</span></p>
+<p style="margin-top:8px;color:var(--mut)"><b style="color:var(--ink)">1</b> Ink board &nbsp; <b style="color:var(--ink)">2</b> Final board &nbsp; <b style="color:var(--ink)">3</b> Animatic &nbsp; <b style="color:var(--ink)">4</b> Keyframe &nbsp; <b style="color:var(--ink)">5</b> Video &nbsp; <b style="color:var(--ink)">6</b> Comp. The first bar is the next stage for every shot. Stages 2 to 6 are blocked until the stage before them is done.</p>
+</div>
+<div id="shotgrid"></div>
+</section>
+
+<section id="assets">
+<p class="kicker">34 assets</p>
+<h2>Characters, places and props</h2>
+<p class="lede">Everything the film needs built once and reused. Ryan, Helen and Ruth are locked and filed. Nina is on hold. Filter by kind, or search by name or ID.</p>
+<div class="tabs" id="filters" role="group" aria-label="Filter assets"></div>
+<label class="f"><span>Search assets</span><input type="search" id="aq" placeholder="Try valley, mask, drone, env09..." autocomplete="off"></label>
+<p id="acount" style="color:var(--mut);font-weight:600" aria-live="polite"></p>
+<div class="assets" id="assetgrid"></div>
+</section>
+
+<section id="attention">
+<p class="kicker">Open points</p>
+<h2>What needs attention</h2>
+<p class="lede">The shared production points, in plain words. Nothing here is hidden and nothing is urgent today.</p>
+<div class="grid g2" style="margin-top:26px">
+<article class="card"><p><span class="status s-on-hold">⏸ On hold</span></p><h3 style="margin-top:12px">Nina Park is on hold</h3><p style="margin-top:8px">Nina is assigned to nobody, should not be started, and has no filed images. M2 stays open at three of four until a restart is agreed. Future character work uses the current v16.4 workflow.</p></article>
+<article class="card"><p><span class="status s-locked">✓ Locked</span></p><h3 style="margin-top:12px">Ryan, Helen and Ruth are locked and filed</h3><p style="margin-top:8px">Portrait, turnaround and expression sheet for each, nine originals in the gallery above. The December 10 test faces are different people and must never stand in for them.</p></article>
+<article class="card"><p><span class="status s-in-review">◐ In review</span></p><h3 style="margin-top:12px">There is no helmet in Rev07B</h3><p style="margin-top:8px">The word appears nowhere in the source documents. Each explorer wears one clear full-face mask or respirator with its own air supply, face readable through it. A helmet would be a deliberate story change that Frankie and Ozzy agree first.</p></article>
+<article class="card"><p><span class="status s-blocked">✕ Blocked</span></p><h3 style="margin-top:12px">Valley scale still to settle</h3><p style="margin-top:8px">Is the town readable in the master wide shot, or about 6 kilometres away? Settle this before the valley is rebuilt. Shot 07 and Shot 44 must share one valley shape in two states.</p></article>
+<article class="card"><p><span class="status s-test">△ Test</span></p><h3 style="margin-top:12px">December 10 was a test run</h3><p style="margin-top:8px">The valley plate, boards, sheets and environments from December 10 are visual exploration only. Useful to look at, never locked production, and the valley may need redoing.</p></article>
+<article class="card"><p><span class="status s-not-started">○ Not started</span></p><h3 style="margin-top:12px">Design choices still open</h3><p style="margin-top:8px">Portal field colour and off state, drone design and lights, and where Ruth's slate-blue ID marking sits. Each gets settled when its asset is built, not before.</p></article>
+</div>
+
+<div class="card" style="margin-top:28px">
+<h3>Story facts worth keeping in your head</h3>
+<ul class="plain">
+<li><b>The portal is opaque</b> in every chamber shot. Nothing of the other side is ever visible through it.</li>
+<li><b>The drone is not a robot.</b> It is an aerial survey drone, used after the crossing. There is no preliminary robot crossing in Rev07B.</li>
+<li><b>Ryan crosses first,</b> after leaning his head through and pulling back. Ruth follows.</li>
+<li><b>Shot 26</b> is one uninterrupted five second fixed shot. No cuts, dialogue, music or reaction shots.</li>
+<li><b>The final observer is never shown.</b> No figure, silhouette, eyes, creature or distant light. The camera movement is the reveal.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p><b style="color:var(--ink)">Parallel Earth</b> &middot; production snapshot, 16 December 2026 &middot; story source Rev07B</p>
+<p style="margin-top:8px">This page is a snapshot, not a live tracker. Frankie updates it as work lands. If anything here looks wrong, say so and it gets fixed at the source.</p>
+</div></footer>
+<script>
+var DATA={"milestones": [{"id": "M0", "name": "Canon lock", "status": "locked", "note": "The Rev07B screenplay, story bible, character pack and shot list are the named sources. Conflicts are logged.", "done": "Everyone knows which documents are the truth, and nothing quietly invents new story facts."}, {"id": "M1", "name": "Breakdown and production register", "status": "locked", "note": "13 environments plus full black, 3 hero assets, 12 prop, screen and dressing groups, 1 suit system. Shots 01 to 66 mapped on 16 December 2026.", "done": "Every character, costume, prop, screen, place and shot is listed, with owners and what depends on what."}, {"id": "M2", "name": "Character lock", "status": "in-progress", "note": "Ryan, Helen and Ruth are locked and filed, nine images in the gallery. Nina Park is on hold, assigned to nobody, and should not be started. The character workflow is current at v16.4.", "done": "For each character: an approved portrait, a turnaround sheet and an expression sheet that pass checking."}, {"id": "M3", "name": "Costume, hero asset and prop lock", "status": "not-started", "note": "Suit and clear mask, portal, L.U.C.A., drone and the major props.", "done": "The suit and clear mask, portal, L.U.C.A., drone and major props each have an approved main reference, the turnarounds and states we need, and notes on size and handling."}, {"id": "M4", "name": "Environment lock", "status": "not-started", "note": "The shared valley shape comes first. The December 10 valley is a test only.", "done": "Each place has an approved master plate, a clear light source, the reverse views we need, and geography that stays consistent."}, {"id": "M5", "name": "Ink storyboard", "status": "not-started", "note": "All 66 shots as ink sketches. Not started yet.", "done": "All 66 shots read clearly as ink sketches. One action per shot, with screen direction, shot size, camera, lens and light chosen."}, {"id": "M6", "name": "Final storyboard", "status": "blocked", "note": "Waiting on M2 to M5.", "done": "The approved ink boards finished with the locked characters, costume, props and places."}, {"id": "M7", "name": "Animatic", "status": "blocked", "note": "After final boards", "done": "Final boards timed with scratch dialogue, ambience and music. Running time and pacing approved."}, {"id": "M8", "name": "Keyframes", "status": "blocked", "note": "After animatic", "done": "A production keyframe for each shot, using only approved references, checked for identity, costume, props, geography and light."}, {"id": "M9", "name": "Shot generation", "status": "blocked", "note": "After keyframes", "done": "Moving shots that match the animatic for action, performance, camera, continuity and duration."}, {"id": "M10", "name": "Editorial", "status": "blocked", "note": "Assembly to picture lock", "done": "Assembly, rough cut, fine cut, then picture lock. No more changes to shots, order or duration expected."}, {"id": "M11", "name": "Sound", "status": "blocked", "note": "After picture lock", "done": "Dialogue, the L.U.C.A. voice, ambience, effects and music edited and mixed against picture lock."}, {"id": "M12", "name": "Finishing and master", "status": "blocked", "note": "Grade, titles, subtitles, QC, masters, archive", "done": "Cleanup, compositing, grade, titles, subtitles, technical checks, master exports and archive."}], "sequences": [{"id": "SQ01", "name": "The End of One World", "shots": [1, 5]}, {"id": "SQ02", "name": "Three Months Later: The Last Hope", "shots": [6, 12]}, {"id": "SQ03", "name": "The Underground Facility", "shots": [13, 23]}, {"id": "SQ04", "name": "The Breakthrough", "shots": [24, 31]}, {"id": "SQ05", "name": "The Threshold", "shots": [32, 40]}, {"id": "SQ06", "name": "The Other Earth", "shots": [41, 46]}, {"id": "SQ07", "name": "The First Readings", "shots": [47, 53]}, {"id": "SQ08", "name": "The Empty World", "shots": [54, 58]}, {"id": "SQ09", "name": "Something Is Watching", "shots": [59, 63]}, {"id": "SQ10", "name": "Closing Thought", "shots": [64, 66]}], "assets": [{"id": "char_PE_helen-ward", "name": "Helen Ward", "type": "character", "owner": "Frankie", "status": "locked", "next": "Locked and filed: portrait v001, turnaround v001, expression sheet v002. Originals are in the gallery."}, {"id": "char_PE_ryan-cole", "name": "Ryan Cole", "type": "character", "owner": "Frankie", "status": "locked", "next": "Locked and filed: portrait v001, turnaround v001, expression sheet v001. Originals are in the gallery."}, {"id": "char_PE_nina-park", "name": "Nina Park", "type": "character", "owner": "Assigned to nobody", "status": "on-hold", "next": "On hold. Do not start. She has no filed images."}, {"id": "char_PE_ruth-bennett", "name": "Ruth Bennett", "type": "character", "owner": "Frankie", "status": "locked", "next": "Locked and filed: portrait v001, turnaround v002, expression sheet v001. Originals are in the gallery."}, {"id": "loc_PE_env01-earth-orbit", "name": "Earth orbit", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env02-old-earth-valley", "name": "Old Earth valley", "type": "location", "owner": null, "status": "not-started", "next": "One shared valley shape with the parallel valley. Shot 07 and Shot 44 must match. The December 10 plate is a test only."}, {"id": "loc_PE_env03-blackened-crops", "name": "Blackened crops", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env04-collapsed-bridge", "name": "Collapsed bridge", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env05-ruined-town", "name": "Ruined town", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env06-hillside-entrance", "name": "Hillside entrance", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env07-service-corridors", "name": "Service corridors", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env08-supply-storage", "name": "Supply storage", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env09-portal-chamber", "name": "Portal chamber", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env10-forest-edge", "name": "Forest edge", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env11-parallel-valley", "name": "Parallel valley", "type": "location", "owner": null, "status": "not-started", "next": "One shared valley shape with the Old Earth valley. Shot 44 must match Shot 07. The December 10 plate is a test only."}, {"id": "loc_PE_env12-aerial-beyond-valley", "name": "Aerial, beyond the valley", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_env13-concealed-forest", "name": "Concealed forest", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "loc_PE_full-black", "name": "Full black", "type": "location", "owner": null, "status": "not-started", "next": "Master plate after the characters and costume are locked."}, {"id": "costume_PE_expedition-suit-ryan", "name": "Expedition suit (Ryan)", "type": "costume", "owner": null, "status": "not-started", "next": "Main reference and turnaround, with mask on and mask off."}, {"id": "costume_PE_expedition-suit-ruth", "name": "Expedition suit (Ruth)", "type": "costume", "owner": null, "status": "not-started", "next": "Main reference and turnaround. Slate-blue ID marking placement still to settle."}, {"id": "costume_PE_clear-full-face-mask", "name": "Clear full-face mask/respirator", "type": "costume", "owner": null, "status": "not-started", "next": "Main reference and turnaround. Clear full-face mask only. There is no helmet in Rev07B."}, {"id": "prop_PE_hero01-portal", "name": "Portal ring and opaque field", "type": "hero-prop", "owner": null, "status": "not-started", "next": "Three states: off, opening and open. Field colour and off state still to settle. The field is always opaque."}, {"id": "prop_PE_hero02-luca-core", "name": "L.U.C.A. core and cradle", "type": "hero-prop", "owner": null, "status": "not-started", "next": "Main reference and turnaround."}, {"id": "prop_PE_hero03-survey-drone", "name": "Aerial survey drone", "type": "hero-prop", "owner": null, "status": "not-started", "next": "Main reference and turnaround. Design and lights still to settle."}, {"id": "prop_PE_environmental-meter", "name": "Environmental Meter", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_field-terminal", "name": "Field Terminal", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_drone-carrier", "name": "Drone Carrier", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_control-station", "name": "Control Station", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_reactor-status-screen", "name": "Reactor Status Screen", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_trial-calibration-graphics", "name": "Trial Calibration Graphics", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_supply-shelf", "name": "Supply Shelf", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_ryan-seat", "name": "Ryan Seat", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_chamber-machinery", "name": "Chamber Machinery", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}, {"id": "prop_PE_reinforced-entrance-door", "name": "Reinforced Entrance Door", "type": "prop", "owner": null, "status": "not-started", "next": "Main reference image, plus a turnaround if we see it from several sides."}]};
+var ST={"locked":["✓","Locked"],"approved":["✓","Approved"],"in-progress":["●","In progress"],"in-review":["◐","In review"],"blocked":["✕","Blocked"],"not-started":["○","Not started"],"test":["△","Test"],"changes-requested":["↩","Changes requested"],"rejected":["✕","Rejected"],"superseded":["→","Superseded"],"retired":["–","Retired"],"on-hold":["⏸","On hold"]};
+var TYPE={"character":"Character","location":"Place","costume":"Costume","hero-prop":"Hero prop","prop":"Prop or screen"};
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function pill(s){var m=ST[s]||["○",s];return '<span class="status s-'+s+'">'+m[0]+" "+m[1]+"</span>"}
+function pad(n,w){n=String(n);while(n.length<w)n="0"+n;return n}
+function shotId(seq,sh){return "PE_SQ"+pad(seq,2)+"_SH"+pad(sh,3)}
+function copyText(t,btn){
+ function done(){if(btn){var o=btn.textContent;btn.textContent="Copied ✓";setTimeout(function(){btn.textContent=o},1600)}}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(b)copyText(b.getAttribute("data-copy"),b)});
+function filerow(name,note,cls){return '<div class="filerow '+(cls||"")+'"><div><code>'+esc(name)+"</code>"+(note?'<p style="color:var(--mut);font-size:16px">'+esc(note)+"</p>":"")+'</div><button class="copybtn" data-copy="'+esc(name)+'">Copy</button></div>'}
+
+/* track */
+el("track").innerHTML=DATA.milestones.map(function(m){return '<i class="'+(m.status==="locked"?"done":m.status==="in-progress"?"now":"")+'" title="'+m.id+" "+esc(m.name)+'"></i>'}).join("");
+
+/* examples */
+el("goodnames").innerHTML=[
+ ["char_PE_helen-ward_turnaround_v001.jpg","Helen, turnaround, first version"],
+ ["costume_PE_clear-full-face-mask_turnaround_v001.png","The clear mask. No helmet"],
+ ["prop_PE_hero01-portal_hero_open_v001.png","Portal main reference, open state"],
+ ["loc_PE_env09-portal-chamber_plate_master_v001.png","Portal chamber, master plate"],
+ ["PE_SQ04_SH026_final-board_v001.png","Sequence 4, shot 26, final board"],
+ ["PE_SQ04_SH026_video_v002.mp4","Same shot, second version of the video"]
+].map(function(r){return filerow(r[0],r[1],"good")}).join("");
+
+
+/* IDs */
+var groups=[["character","Characters"],["location","Places (Rev07B numbers, never renumbered)"],["costume","Costume"],["hero-prop","Hero props"],["prop","Further props and screens"]];
+el("ids").innerHTML=groups.map(function(g){
+ var items=DATA.assets.filter(function(a){return a.type===g[0]});
+ return '<div class="card" style="margin-top:18px"><h3>'+g[1]+' <span style="color:var(--mut);font-size:20px">('+items.length+')</span></h3>'+
+ items.map(function(a){return filerow(a.id,a.name)}).join("")+
+ (g[0]==="costume"?'<p style="margin-top:14px;color:var(--mut)">There is no helmet ID, because there is no helmet in Rev07B.</p>':"")+"</div>";
+}).join("");
+el("seqids").innerHTML=DATA.sequences.map(function(s,i){
+ return filerow("PE_"+s.id+"  ·  Shots "+pad(s.shots[0],2)+" to "+pad(s.shots[1],2),s.name+"  ·  first shot "+shotId(i+1,s.shots[0])+", last shot "+shotId(i+1,s.shots[1]));
+}).join("").replace(/data-copy="PE_(SQ\d+)  ·[^"]*"/g,'data-copy="PE_$1"');
+
+/* status words */
+var SW=[["not-started","Nobody has begun it."],["blocked","It cannot start or continue until something else is settled."],["in-progress","Someone is working on it now."],["in-review","Sent in and being checked."],["changes-requested","Checked, with specific fixes asked for. The fix is a new version."],["approved","A person accepted that version."],["locked","Later work may depend on it. Changing it needs a clear decision and a new version."],["on-hold","Parked on purpose. Nobody is working on it, and it should not be started."],["test","Exploration only. Never build on it."],["rejected","Checked and not accepted."],["superseded","A newer version replaced it. The old file stays where it is."],["retired","Dropped from the film. Its number is never reused."]];
+el("statuswords").innerHTML=SW.map(function(r){return "<tr><td>"+pill(r[0])+'<div class="mono" style="color:var(--mut);margin-top:5px">'+r[0]+"</div></td><td style='color:var(--mut)'>"+r[1]+"</td></tr>"}).join("");
+
+/* timeline */
+el("timeline").innerHTML=DATA.milestones.map(function(m){
+ var cls=m.status==="in-progress"?"now":m.status==="locked"?"done":"";
+ return '<article class="mile '+cls+'" id="mile-'+m.id+'"><div class="mnum">'+m.id+"<small>"+ST[m.status][0]+"</small></div>"+
+ '<div class="card"><div class="head"><h3>'+esc(m.name)+"</h3>"+pill(m.status)+"</div>"+
+ '<p style="margin-top:8px">'+esc(m.note)+'</p><p class="done-when"><b>Done when:</b> '+esc(m.done)+"</p></div></article>";
+}).join("");
+
+/* shots */
+el("shotgrid").innerHTML=DATA.sequences.map(function(s,i){
+ var tiles="";
+ for(var n=s.shots[0];n<=s.shots[1];n++){
+  tiles+='<div class="shot" id="shot-'+n+'"><b>SH'+pad(n,3)+'</b><div class="mono" style="color:var(--mut);font-size:13.5px">'+shotId(i+1,n)+'</div><div class="st">○ Not started</div><div class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
+ }
+ return '<article class="card seq" id="seq-'+s.id+'"><div class="seqhead"><h3><span class="mono">'+s.id+"</span> &nbsp;"+esc(s.name)+'</h3><span style="color:var(--mut);font-weight:600">Shots '+pad(s.shots[0],2)+" to "+pad(s.shots[1],2)+" &middot; "+(s.shots[1]-s.shots[0]+1)+' shots &middot; ○ none started</span></div><div class="shots">'+tiles+"</div></article>";
+}).join("");
+
+/* assets */
+var filter="all";
+var FILTERS=[["all","Everything (34)"],["character","Characters"],["location","Places"],["costume","Costume"],["hero-prop","Hero props"],["prop","Props and screens"]];
+el("filters").innerHTML=FILTERS.map(function(f){return '<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(f[0]==="all")+'">'+f[1]+"</button>"}).join("");
+el("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;filter=b.getAttribute("data-f");
+ Array.prototype.forEach.call(el("filters").children,function(c){c.setAttribute("aria-pressed",c===b)});renderAssets()});
+function renderAssets(){
+ var q=el("aq").value.trim().toLowerCase();
+ var items=DATA.assets.filter(function(a){return (filter==="all"||a.type===filter)&&(!q||(a.name+" "+a.id+" "+(a.owner||"")).toLowerCase().indexOf(q)>-1)});
+ el("acount").textContent=items.length?("Showing "+items.length+" of 34 assets."):"Nothing matches that search. Clear the box to see all 34.";
+ el("assetgrid").innerHTML=items.map(function(a){
+  return '<article class="card asset" id="asset-'+a.id+'"><p class="label">'+TYPE[a.type]+'</p><h3 style="margin-top:4px">'+esc(a.name)+'</h3><p class="mono id">'+a.id+'</p><div class="meta">'+pill(a.status)+'<span class="owner">'+(a.owner?esc(a.owner):"Owner not set yet")+'</span></div><p>'+esc(a.next)+'</p><p style="margin-top:14px"><button class="copybtn" data-copy="'+a.id+'">Copy ID</button></p></article>';
+ }).join("");
+}
+el("aq").addEventListener("input",renderAssets);renderAssets();
+
+/* builder */
+var mode="asset";
+var DELIV={"character":[["portrait","Portrait"],["turnaround","Turnaround sheet"],["facs","Expression sheet (facs)"],["detail","Detail"],["qc","Check notes (qc)"]],
+"location":[["plate","Plate (the place itself)"],["detail","Detail"],["qc","Check notes (qc)"]],
+"costume":[["hero","Main reference (hero)"],["turnaround","Turnaround sheet"],["detail","Detail"],["qc","Check notes (qc)"]],
+"hero-prop":[["hero","Main reference (hero)"],["turnaround","Turnaround sheet"],["detail","Detail"],["qc","Check notes (qc)"]],
+"prop":[["hero","Main reference (hero)"],["turnaround","Turnaround sheet"],["detail","Detail"],["qc","Check notes (qc)"]]};
+var STATES=[["","No state (most files)"],["masked","Masked, mask on"],["unmasked","Unmasked, mask off"],["off","Off"],["opening","Opening"],["open","Open"],["master","Master"],["reverse-a","Reverse view A"]];
+var TASKS=[["ink-board","Ink board","png"],["final-board","Final board","png"],["animatic","Animatic","mp4"],["keyframe","Keyframe","png"],["first-frame","First frame","png"],["last-frame","Last frame","png"],["video","Video","mp4"],["dialogue","Dialogue","wav"],["ambience","Ambience","wav"],["music","Music","wav"],["sfx","Sound effects (sfx)","wav"],["comp","Comp","mov"],["grade","Grade","mov"],["qc","Check notes (qc)","md"]];
+var LOCKED_VERSIONS={"char_PE_ryan-cole|portrait":1,"char_PE_ryan-cole|turnaround":1,"char_PE_ryan-cole|facs":1,"char_PE_helen-ward|portrait":1,"char_PE_helen-ward|turnaround":1,"char_PE_helen-ward|facs":2,"char_PE_ruth-bennett|portrait":1,"char_PE_ruth-bennett|turnaround":2,"char_PE_ruth-bennett|facs":1};
+el("b-asset").innerHTML=groups.map(function(g){return '<optgroup label="'+TYPE[g[0]]+'s">'+DATA.assets.filter(function(a){return a.type===g[0]}).map(function(a){return '<option value="'+a.id+'"'+(a.id==="costume_PE_clear-full-face-mask"?" selected":"")+">"+esc(a.name)+"  ("+a.id+")</option>"}).join("")+"</optgroup>"}).join("");
+el("b-state").innerHTML=STATES.map(function(s){return '<option value="'+s[0]+'">'+s[1]+"</option>"}).join("");
+el("s-shot").innerHTML=DATA.sequences.map(function(s,i){var o="";for(var n=s.shots[0];n<=s.shots[1];n++)o+='<option value="'+shotId(i+1,n)+'"'+(n===26?" selected":"")+">Shot "+pad(n,2)+"  ("+shotId(i+1,n)+")</option>";return '<optgroup label="'+s.id+" "+esc(s.name)+'">'+o+"</optgroup>"}).join("");
+el("s-task").innerHTML=TASKS.map(function(t){return '<option value="'+t[0]+'">'+t[1]+"</option>"}).join("");
+function fillDeliv(){
+ var a=DATA.assets.filter(function(x){return x.id===el("b-asset").value})[0];
+ el("b-deliv").innerHTML=DELIV[a.type].map(function(d){return '<option value="'+d[0]+'">'+d[1]+"</option>"}).join("");
+ if(a.type==="location")el("b-state").value="master"; else el("b-state").value="";
+}
+function ver(id){var v=parseInt(el(id).value,10);if(isNaN(v)||v<1)v=1;if(v>999)v=999;return v}
+function build(){
+ var name,v,locked;
+ el("b-copy").disabled=false;
+ if(mode==="asset"){
+  if(el("b-asset").value==="char_PE_nina-park"){
+   el("b-out").textContent="Nina Park is on hold. Do not start.";el("b-msg").textContent="";el("b-copy").disabled=true;
+   el("b-warn").innerHTML="<b>Assigned to nobody.</b> No filename is needed until a restart is agreed and this snapshot is updated.";
+   return "";
+  }
+  locked=LOCKED_VERSIONS[el("b-asset").value+"|"+el("b-deliv").value];
+  if(locked){
+   el("b-out").textContent="Locked and filed at v"+pad(locked,3)+". No new filename needed.";el("b-msg").textContent="";el("b-copy").disabled=true;
+   el("b-warn").innerHTML="<b>Do not reuse or overwrite it.</b> A replacement needs a clear decision first, then this snapshot can be updated with the next version.";
+   return "";
+  }
+  v=ver("b-ver");name=el("b-asset").value+"_"+el("b-deliv").value+(el("b-state").value?"_"+el("b-state").value:"")+"_v"+pad(v,3)+"."+el("b-ext").value;
+ }
+ else{v=ver("s-ver");name=el("s-shot").value+"_"+el("s-task").value+"_v"+pad(v,3)+"."+el("s-ext").value}
+ el("b-out").textContent=name;el("b-msg").textContent="";
+ el("b-warn").innerHTML=v===1
+  ?"<b>Version 1.</b> Only use v001 for a genuinely new file. If this file has been sent before, use its next version instead of overwriting anything."
+  :"<b>Version "+v+".</b> This leaves earlier versions untouched. Never overwrite, reuse or delete an earlier version.";
+ return name;
+}
+el("b-asset").addEventListener("change",function(){fillDeliv();build()});
+["b-deliv","b-state","b-ver","b-ext","s-shot","s-ver","s-ext"].forEach(function(id){el(id).addEventListener("input",build);el(id).addEventListener("change",build)});
+el("s-task").addEventListener("change",function(){var t=TASKS.filter(function(x){return x[0]===el("s-task").value})[0];el("s-ext").value=t[2];build()});
+function setMode(m){mode=m;el("assetform").hidden=m!=="asset";el("shotform").hidden=m!=="shot";
+ el("tab-asset").setAttribute("aria-pressed",m==="asset");el("tab-shot").setAttribute("aria-pressed",m==="shot");build()}
+el("tab-asset").addEventListener("click",function(){setMode("asset")});
+el("tab-shot").addEventListener("click",function(){setMode("shot")});
+el("b-copy").addEventListener("click",function(){var name=build();if(!name)return;copyText(name,null);el("b-msg").textContent="Copied ✓ Now paste it as the filename."});
+fillDeliv();build();
+
+/* search */
+var INDEX=[];
+DATA.assets.forEach(function(a){INDEX.push({t:a.name,s:TYPE[a.type]+" · "+a.id,h:"#assets",id:"asset-"+a.id,k:(a.name+" "+a.id+" "+(a.owner||"")).toLowerCase()})});
+DATA.milestones.forEach(function(m){INDEX.push({t:m.id+" "+m.name,s:"Milestone · "+ST[m.status][1],h:"#journey",id:"mile-"+m.id,k:(m.id+" "+m.name).toLowerCase()})});
+DATA.sequences.forEach(function(s,i){
+ INDEX.push({t:s.id+" "+s.name,s:"Sequence · shots "+pad(s.shots[0],2)+" to "+pad(s.shots[1],2),h:"#shots",id:"seq-"+s.id,k:(s.id+" "+s.name).toLowerCase()});
+ for(var n=s.shots[0];n<=s.shots[1];n++)INDEX.push({t:"Shot "+pad(n,2),s:shotId(i+1,n)+" · "+s.name,h:"#shots",id:"shot-"+n,k:("shot "+n+" shot "+pad(n,2)+" sh"+pad(n,3)+" "+shotId(i+1,n)).toLowerCase()});
+});
+el("q").addEventListener("input",function(){
+ var q=el("q").value.trim().toLowerCase();
+ if(q.length<2){el("results").innerHTML="";return}
+ var hits=INDEX.filter(function(r){return r.k.indexOf(q)>-1}).slice(0,8);
+ el("results").innerHTML=hits.length?hits.map(function(r){return '<a href="'+r.h+'" data-goto="'+r.id+'"><span>'+esc(r.t)+'</span><span style="color:var(--mut);font-weight:400">'+esc(r.s)+"</span></a>"}).join("")
+  :'<p style="color:var(--mut)">Nothing matches. Try a name like Nina, a thing like portal, or Shot 26.</p>';
+});
+el("results").addEventListener("click",function(e){
+ var a=e.target.closest("[data-goto]");if(!a)return;
+ var id=a.getAttribute("data-goto");
+ if(id.indexOf("asset-")===0){filter="all";el("aq").value="";Array.prototype.forEach.call(el("filters").children,function(c){c.setAttribute("aria-pressed",c.getAttribute("data-f")==="all")});renderAssets()}
+ setTimeout(function(){var t=el(id);if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")}},60);
+});
+</script>
+</body>
+</html>
